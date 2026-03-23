@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>H-1B Plan B Generator | What's Your Next Move?</title>
+    <meta name="description" content="H-1B lottery results are out March 31. Generate your personalized Plan B based on your profile.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            color: #fff;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .countdown-badge {
+            display: inline-block;
+            background: linear-gradient(90deg, #e94560, #ff6b6b);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+        
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 12px;
+            line-height: 1.2;
+        }
+        
+        .subtitle {
+            color: #a0aec0;
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+        
+        .form-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 30px;
+            margin-top: 30px;
+        }
+        
+        .form-card h2 {
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+            text-align: center;
+            color: #e2e8f0;
+        }
+        
+        .question {
+            margin-bottom: 24px;
+        }
+        
+        .question label {
+            display: block;
+            font-size: 0.95rem;
+            margin-bottom: 10px;
+            color: #e2e8f0;
+            font-weight: 500;
+        }
+        
+        .question select, .question input[type="number"] {
+            width: 100%;
+            padding: 14px 16px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 10px;
+            color: #fff;
+            font-size: 1rem;
+            appearance: none;
+            cursor: pointer;
+        }
+        
+        .question select:focus, .question input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .question select option {
+            background: #1a1a2e;
+            color: #fff;
+        }
+        
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .checkbox-item {
+            flex: 1;
+            min-width: 140px;
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.9rem;
+            text-align: center;
+        }
+        
+        .checkbox-item:hover {
+            border-color: rgba(102, 126, 234, 0.5);
+        }
+        
+        .checkbox-item.selected {
+            border-color: #667eea;
+            background: rgba(102, 126, 234, 0.2);
+        }
+        
+        .checkbox-item input {
+            display: none;
+        }
+        
+        .generate-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: all 0.3s;
+        }
+        
+        .generate-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+        
+        .result {
+            display: none;
+            margin-top: 30px;
+        }
+        
+        .result.show {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .result-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        
+        .result-header h2 {
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+        }
+        
+        .result-header p {
+            color: #a0aec0;
+        }
+        
+        .plan-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 16px;
+            border-left: 4px solid;
+        }
+        
+        .plan-card.recommended {
+            border-left-color: #48bb78;
+            background: rgba(72, 187, 120, 0.1);
+        }
+        
+        .plan-card.alternative {
+            border-left-color: #667eea;
+        }
+        
+        .plan-card.fallback {
+            border-left-color: #ed8936;
+        }
+        
+        .plan-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .plan-card .tag {
+            font-size: 0.7rem;
+            padding: 3px 8px;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.1);
+            font-weight: 500;
+        }
+        
+        .plan-card.recommended .tag {
+            background: rgba(72, 187, 120, 0.3);
+            color: #68d391;
+        }
+        
+        .plan-card p {
+            color: #a0aec0;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+        
+        .plan-card ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .plan-card li {
+            font-size: 0.85rem;
+            color: #cbd5e0;
+            padding: 6px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+        
+        .plan-card li::before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: #667eea;
+        }
+        
+        .metrics {
+            display: flex;
+            gap: 15px;
+            margin-top: 12px;
+            flex-wrap: wrap;
+        }
+        
+        .metric {
+            background: rgba(255,255,255,0.05);
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+        }
+        
+        .metric span {
+            color: #a0aec0;
+        }
+        
+        .cta-section {
+            margin-top: 30px;
+            padding: 25px;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.2), rgba(118, 75, 162, 0.2));
+            border-radius: 12px;
+            text-align: center;
+        }
+        
+        .cta-section h3 {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+        
+        .cta-section p {
+            color: #a0aec0;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+        
+        .cta-btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .cta-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #64748b;
+            font-size: 0.8rem;
+        }
+        
+        .footer a {
+            color: #94a3b8;
+        }
+        
+        @media (max-width: 600px) {
+            h1 { font-size: 1.7rem; }
+            .checkbox-group { flex-direction: column; }
+            .checkbox-item { min-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="countdown-badge">⏰ H-1B Results: March 31, 2026</div>
+            <h1>H-1B Plan B Generator</h1>
+            <p class="subtitle">Didn't get selected? Generate your personalized backup plan based on your profile, experience, and goals.</p>
+        </div>
+        
+        <div class="form-card">
+            <h2>Tell us about your situation</h2>
+            
+            <div class="question">
+                <label>What's your current status?</label>
+                <select id="currentStatus">
+                    <option value="">Select your status...</option>
+                    <option value="opt">OPT (F-1)</option>
+                    <option value="stem-opt">STEM OPT Extension</option>
+                    <option value="h1b-transfer">H-1B (looking to transfer)</option>
+                    <option value="l1">L-1 Visa</option>
+                    <option value="other">Other work visa</option>
+                    <option value="outside">Currently outside US</option>
+                </select>
+            </div>
+            
+            <div class="question">
+                <label>Years of professional experience?</label>
+                <select id="experience">
+                    <option value="">Select experience...</option>
+                    <option value="0-2">0-2 years</option>
+                    <option value="3-5">3-5 years</option>
+                    <option value="6-10">6-10 years</option>
+                    <option value="10+">10+ years</option>
+                </select>
+            </div>
+            
+            <div class="question">
+                <label>What's your field?</label>
+                <select id="field">
+                    <option value="">Select field...</option>
+                    <option value="tech">Tech / Software Engineering</option>
+                    <option value="data">Data Science / ML / AI</option>
+                    <option value="research">Research / Academia</option>
+                    <option value="healthcare">Healthcare / Medicine</option>
+                    <option value="finance">Finance / Consulting</option>
+                    <option value="other">Other</option>
+                </select>
+            </div>
+            
+            <div class="question">
+                <label>Highest education level?</label>
+                <select id="education">
+                    <option value="">Select education...</option>
+                    <option value="bachelors">Bachelor's Degree</option>
+                    <option value="masters">Master's Degree</option>
+                    <option value="phd">Ph.D. / Doctorate</option>
+                </select>
+            </div>
+            
+            <div class="question">
+                <label>Do you have any of these? (select all that apply)</label>
+                <div class="checkbox-group" id="achievements">
+                    <label class="checkbox-item">
+                        <input type="checkbox" value="publications"> Publications / Patents
+                    </label>
+                    <label class="checkbox-item">
+                        <input type="checkbox" value="awards"> Awards / Recognition
+                    </label>
+                    <label class="checkbox-item">
+                        <input type="checkbox" value="leadership"> Leadership Roles
+                    </label>
+                    <label class="checkbox-item">
+                        <input type="checkbox" value="media"> Media Coverage
+                    </label>
+                    <label class="checkbox-item">
+                        <input type="checkbox" value="speaking"> Speaking / Judging
+                    </label>
+                    <label class="checkbox-item">
+                        <input type="checkbox" value="salary"> High Salary (>$150K)
+                    </label>
+                </div>
+            </div>
+            
+            <button class="generate-btn" onclick="generatePlan()">Generate My Plan B →</button>
+        </div>
+        
+        <div class="result" id="result">
+            <div class="result-header">
+                <h2>🎯 Your Personalized Plan B</h2>
+                <p>Based on your profile, here are your best options ranked by fit:</p>
+            </div>
+            
+            <div id="plans"></div>
+            
+            <div class="cta-section">
+                <h3>🚀 Ready to explore your options?</h3>
+                <p>Get a free assessment of your O-1A or EB-1A eligibility with OpenSphere.</p>
+                <a href="https://opensphere.ai" target="_blank" class="cta-btn">Get Free Assessment →</a>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>Built by <a href="https://opensphere.ai" target="_blank">OpenSphere.ai</a> • Not legal advice</p>
+            <p style="margin-top: 5px;">H-1B lottery results expected March 31, 2026</p>
+        </div>
+    </div>
+    
+    <script>
+        // Handle checkbox selection
+        document.querySelectorAll('.checkbox-item').forEach(item => {
+            item.addEventListener('click', function() {
+                this.classList.toggle('selected');
+                this.querySelector('input').checked = !this.querySelector('input').checked;
+            });
+        });
+        
+        function generatePlan() {
+            const status = document.getElementById('currentStatus').value;
+            const experience = document.getElementById('experience').value;
+            const field = document.getElementById('field').value;
+            const education = document.getElementById('education').value;
+            
+            const achievements = [];
+            document.querySelectorAll('#achievements input:checked').forEach(cb => {
+                achievements.push(cb.value);
+            });
+            
+            if (!status || !experience || !field || !education) {
+                alert('Please fill in all fields to generate your plan.');
+                return;
+            }
+            
+            // Calculate scores for different paths
+            let o1aScore = 0;
+            let eb1aScore = 0;
+            let niwScore = 0;
+            let capExemptScore = 0;
+            
+            // Experience scoring
+            if (experience === '10+') { o1aScore += 3; eb1aScore += 3; niwScore += 2; }
+            else if (experience === '6-10') { o1aScore += 2; eb1aScore += 2; niwScore += 2; }
+            else if (experience === '3-5') { o1aScore += 1; eb1aScore += 1; niwScore += 1; }
+            
+            // Education scoring
+            if (education === 'phd') { eb1aScore += 3; niwScore += 3; o1aScore += 1; }
+            else if (education === 'masters') { niwScore += 2; eb1aScore += 1; }
+            
+            // Field scoring
+            if (field === 'research') { eb1aScore += 2; niwScore += 2; }
+            if (field === 'tech' || field === 'data') { o1aScore += 1; capExemptScore += 1; }
+            if (field === 'healthcare') { niwScore += 2; }
+            
+            // Achievement scoring
+            if (achievements.includes('publications')) { eb1aScore += 2; niwScore += 2; o1aScore += 1; }
+            if (achievements.includes('awards')) { o1aScore += 2; eb1aScore += 2; }
+            if (achievements.includes('leadership')) { o1aScore += 2; eb1aScore += 1; }
+            if (achievements.includes('media')) { o1aScore += 2; eb1aScore += 1; }
+            if (achievements.includes('speaking')) { o1aScore += 1; eb1aScore += 1; }
+            if (achievements.includes('salary')) { o1aScore += 2; eb1aScore += 1; }
+            
+            // Cap exempt bonus for research/academia
+            if (field === 'research') { capExemptScore += 3; }
+            if (education === 'phd') { capExemptScore += 2; }
+            
+            // Generate plans
+            const plans = [
+                {
+                    name: 'O-1A Visa',
+                    score: o1aScore,
+                    type: 'recommended',
+                    emoji: '⭐',
+                    desc: 'For individuals with extraordinary ability. No lottery, no cap, employer-sponsored but portable.',
+                    timeline: '2-4 months',
+                    cost: '$5K-15K',
+                    success: o1aScore >= 5 ? '70-85%' : o1aScore >= 3 ? '50-70%' : '30-50%',
+                    points: [
+                        'No annual cap or lottery',
+                        'Can be filed any time',
+                        'Premium processing available (15 days)',
+                        'Leads to green card via EB-1A'
+                    ]
+                },
+                {
+                    name: 'EB-1A Green Card',
+                    score: eb1aScore,
+                    type: 'alternative',
+                    emoji: '🏆',
+                    desc: 'Direct green card for extraordinary ability. Self-petition possible (no employer needed).',
+                    timeline: '6-18 months',
+                    cost: '$10K-25K',
+                    success: eb1aScore >= 6 ? '75-90%' : eb1aScore >= 4 ? '55-75%' : '35-55%',
+                    points: [
+                        'Self-petition (no employer sponsor)',
+                        'No labor certification required',
+                        'Current for most countries',
+                        'Premium processing available'
+                    ]
+                },
+                {
+                    name: 'EB-2 NIW',
+                    score: niwScore,
+                    type: 'alternative',
+                    emoji: '📚',
+                    desc: 'National Interest Waiver for advanced degree holders or exceptional ability.',
+                    timeline: '12-24 months',
+                    cost: '$8K-20K',
+                    success: niwScore >= 5 ? '70-85%' : niwScore >= 3 ? '50-70%' : '35-50%',
+                    points: [
+                        'Self-petition possible',
+                        'No job offer required',
+                        'Good for researchers/academics',
+                        'May have backlog for India/China'
+                    ]
+                },
+                {
+                    name: 'H-1B Cap Exempt',
+                    score: capExemptScore,
+                    type: 'fallback',
+                    emoji: '🎓',
+                    desc: 'Work for a cap-exempt employer (university, nonprofit research org, government).',
+                    timeline: '1-3 months',
+                    cost: '$2K-5K',
+                    success: 'High if qualified',
+                    points: [
+                        'No lottery required',
+                        'Can file any time of year',
+                        'Must work for qualifying employer',
+                        'Can later transfer to cap-subject'
+                    ]
+                }
+            ];
+            
+            // Sort by score
+            plans.sort((a, b) => b.score - a.score);
+            
+            // Mark top as recommended
+            plans[0].type = 'recommended';
+            
+            // Generate HTML
+            let html = '';
+            plans.forEach((plan, i) => {
+                html += `
+                    <div class="plan-card ${plan.type}">
+                        <h3>
+                            ${plan.emoji} ${plan.name}
+                            <span class="tag">${i === 0 ? 'BEST FIT' : plan.type === 'alternative' ? 'STRONG OPTION' : 'BACKUP'}</span>
+                        </h3>
+                        <p>${plan.desc}</p>
+                        <ul>
+                            ${plan.points.map(p => `<li>${p}</li>`).join('')}
+                        </ul>
+                        <div class="metrics">
+                            <div class="metric">⏱️ <span>Timeline:</span> ${plan.timeline}</div>
+                            <div class="metric">💰 <span>Cost:</span> ${plan.cost}</div>
+                            <div class="metric">📊 <span>Your fit:</span> ${plan.success}</div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            document.getElementById('plans').innerHTML = html;
+            document.getElementById('result').classList.add('show');
+            document.getElementById('result').scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
